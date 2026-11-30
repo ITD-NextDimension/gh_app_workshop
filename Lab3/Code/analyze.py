@@ -1,13 +1,13 @@
 import asyncio
 import html
 import json
-import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from copilot import CopilotClient, RuntimeConnection
+from copilot import CopilotClient
+from tools.agent import runtime
 from finance import dataset, view
 
 ROOT = Path(__file__).parent
@@ -49,12 +49,7 @@ async def main():
         + json.dumps({"source": data["source"]["url"], "data": data,
                       "calculated": calculated}, ensure_ascii=False)
     )
-    executable = shutil.which("copilot")
-    if not executable:
-        raise RuntimeError("找不到 Copilot CLI，无法创建真实的 SDK 分析会话。")
-    async with CopilotClient(
-        connection=RuntimeConnection.for_stdio(path=executable)
-    ) as copilot:
+    async with CopilotClient(connection=runtime()) as copilot:
         models = [model.id for model in await copilot.list_models()]
         if MODEL not in models:
             raise RuntimeError(f"当前账户不可用 {MODEL}；不会静默替换模型。")

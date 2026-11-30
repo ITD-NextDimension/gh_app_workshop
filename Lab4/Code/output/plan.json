@@ -5,8 +5,8 @@
   "reference_now": "2026-10-19T09:00:00+08:00",
   "week_start": "2026-10-19T00:00:00+08:00",
   "week_end_exclusive": "2026-10-26T00:00:00+08:00",
-  "summary": "本周有三场会议：周一（10月19日）9:30 团队周会、周三（10月21日）10:00 财报分享、周四（10月22日）15:00 产品评审。建议优先准备三条 FY2025 财报观察（周三10:00截止，与财报分享同一时间），其次审核竖屏短片（周四17:00截止），再体验象棋小游戏并记录反馈（本周完成，无硬性截止）。",
-  "calendar_summary": "本周共 3 场会议：周一（10月19日）9:30 团队周会，周三（10月21日）10:00 财报分享，周四（10月22日）15:00 产品评审。",
+  "summary": "本周先准备 FY2025 财报观察（10月21日10:00 截止），再审核竖屏短片（10月22日17:00 截止），最后体验中国象棋小游戏并记录反馈（无硬性截止）。安排时需兼顾本周三场会议；未生成具体空闲时段。",
+  "calendar_summary": "本周有3场会议：周一（10月19日）1场，周三（10月21日）1场，周四（10月22日）1场。",
   "tasks": [
     {
       "title": "准备三条 FY2025 财报观察",
@@ -22,13 +22,13 @@
       "scheduling_note": "建议时段，未写入 Outlook"
     },
     {
-      "title": "审核 12 秒竖屏短片",
+      "title": "审核 2 分钟竖屏短片",
       "source_id": "mail-101",
-      "evidence": "请在 2026-10-22 17:00 前完成 12 秒竖屏短片的审核，预计需要 60 分钟。",
+      "evidence": "请在 2026-10-22 17:00 前完成 2 分钟竖屏短片的审核，预计需要 60 分钟。",
       "deadline": "2026-10-22T17:00:00+08:00",
       "estimate_minutes": 60,
       "priority": 2,
-      "id": "73e4dd2840ba",
+      "id": "d69cb474b860",
       "done": false,
       "scheduled_start": "2026-10-19T11:15:00+08:00",
       "scheduled_end": "2026-10-19T12:15:00+08:00",
@@ -51,21 +51,21 @@
   "events": [
     {
       "id": "calendar-201",
-      "title": "团队周会（虚构）",
       "start": "2026-10-19T09:30:00+08:00",
-      "end": "2026-10-19T10:30:00+08:00"
+      "end": "2026-10-19T10:30:00+08:00",
+      "title": "团队周会（虚构）"
     },
     {
       "id": "calendar-202",
-      "title": "财报分享（虚构）",
       "start": "2026-10-21T10:00:00+08:00",
-      "end": "2026-10-21T11:00:00+08:00"
+      "end": "2026-10-21T11:00:00+08:00",
+      "title": "财报分享（虚构）"
     },
     {
       "id": "calendar-203",
-      "title": "产品评审（虚构）",
       "start": "2026-10-22T15:00:00+08:00",
-      "end": "2026-10-22T16:00:00+08:00"
+      "end": "2026-10-22T16:00:00+08:00",
+      "title": "产品评审（虚构）"
     }
   ],
   "traces": [
@@ -73,123 +73,19 @@
       "role": "mail-triage",
       "model": "gpt-6-luna",
       "mode": "autopilot",
-      "session_id": "[REDACTED]",
-      "timestamp": "2026-11-25T02:38:25.791505+00:00",
+      "session_id": "[REDACTED-1]",
+      "timestamp": "2026-11-30T00:43:45.035757+00:00",
       "events": [
         {
           "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_INDEXED_SEARCH",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_INDEXED_SEARCH",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
           "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_TITLE_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "type": "SessionEventType.SESSION_SKILLS_LOADED",
           "agent_id": null
         },
         {
@@ -209,67 +105,15 @@
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
           "type": "SessionEventType.SESSION_TOOLS_UPDATED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {
@@ -277,7 +121,19 @@
           "agent_id": null
         },
         {
+          "type": "SessionEventType.SESSION_MODE_NOTICE_DELIVERED",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.SYSTEM_MESSAGE",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {
@@ -298,10 +154,6 @@
         },
         {
           "type": "SessionEventType.UNKNOWN",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {
@@ -337,7 +189,7 @@
           "agent_id": null
         },
         {
-          "type": "SessionEventType.UNKNOWN",
+          "type": "SessionEventType.MODEL_CALL_FINAL_RESULT",
           "agent_id": null
         },
         {
@@ -346,6 +198,26 @@
         },
         {
           "type": "SessionEventType.UNKNOWN",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.UNKNOWN",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {
@@ -371,123 +243,19 @@
       "role": "calendar-reader",
       "model": "gpt-6-luna",
       "mode": "autopilot",
-      "session_id": "[REDACTED]",
-      "timestamp": "2026-11-25T02:38:26.269581+00:00",
+      "session_id": "[REDACTED-2]",
+      "timestamp": "2026-11-30T00:43:45.088347+00:00",
       "events": [
         {
           "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_INDEXED_SEARCH",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_INDEXED_SEARCH",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
           "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_TITLE_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "type": "SessionEventType.SESSION_SKILLS_LOADED",
           "agent_id": null
         },
         {
@@ -507,67 +275,15 @@
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
           "type": "SessionEventType.SESSION_TOOLS_UPDATED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {
@@ -575,7 +291,19 @@
           "agent_id": null
         },
         {
+          "type": "SessionEventType.SESSION_MODE_NOTICE_DELIVERED",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.SYSTEM_MESSAGE",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {
@@ -596,10 +324,6 @@
         },
         {
           "type": "SessionEventType.UNKNOWN",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {
@@ -635,6 +359,10 @@
           "agent_id": null
         },
         {
+          "type": "SessionEventType.MODEL_CALL_FINAL_RESULT",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.UNKNOWN",
           "agent_id": null
         },
@@ -644,6 +372,22 @@
         },
         {
           "type": "SessionEventType.UNKNOWN",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {
@@ -669,83 +413,19 @@
       "role": "weekly-planner",
       "model": "gpt-6-luna",
       "mode": "autopilot",
-      "session_id": "[REDACTED]",
-      "timestamp": "2026-11-25T02:38:56.905420+00:00",
+      "session_id": "[REDACTED-3]",
+      "timestamp": "2026-11-30T00:43:58.136745+00:00",
       "events": [
         {
           "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "type": "SessionEventType.SESSION_INDEXED_SEARCH",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "type": "SessionEventType.SESSION_INDEXED_SEARCH",
           "agent_id": null
         },
         {
@@ -753,31 +433,7 @@
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_TITLE_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "type": "SessionEventType.SESSION_SKILLS_LOADED",
           "agent_id": null
         },
         {
@@ -797,67 +453,15 @@
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
           "type": "SessionEventType.SESSION_TOOLS_UPDATED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {
@@ -865,7 +469,19 @@
           "agent_id": null
         },
         {
+          "type": "SessionEventType.SESSION_MODE_NOTICE_DELIVERED",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.SYSTEM_MESSAGE",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {
@@ -886,10 +502,6 @@
         },
         {
           "type": "SessionEventType.UNKNOWN",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {
@@ -925,6 +537,10 @@
           "agent_id": null
         },
         {
+          "type": "SessionEventType.MODEL_CALL_FINAL_RESULT",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.UNKNOWN",
           "agent_id": null
         },
@@ -934,6 +550,22 @@
         },
         {
           "type": "SessionEventType.UNKNOWN",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_START",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.HOOK_END",
           "agent_id": null
         },
         {

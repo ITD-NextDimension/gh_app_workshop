@@ -1,7 +1,7 @@
 """One bounded, least-privilege Copilot SDK session per explicit role."""
 import dataclasses
 import json
-import shutil
+import os
 from datetime import datetime, timezone
 
 from copilot import CopilotClient, RuntimeConnection
@@ -60,10 +60,17 @@ async def run_json(client, role, prompt, schema, mode="autopilot"):
         }
 
 
+def runtime():
+    """Use the Copilot runtime that matches this SDK, not the `copilot` on PATH.
+
+    The App and `npm i -g @github/copilot` update the global CLI on their own, and a
+    newer CLI can speak a protocol the pinned SDK does not (CLI 1.0.117 reports
+    protocol 4; SDK 1.0.22-1.0.35 support 3 only). With no path the SDK downloads and
+    uses its own matching runtime; it signs in with the same account as `copilot login`.
+    Set COPILOT_CLI_PATH only to force a specific CLI build.
+    """
+    return RuntimeConnection.for_stdio(path=os.environ.get("COPILOT_CLI_PATH") or None)
+
+
 def client():
-    executable = shutil.which("copilot")
-    if not executable:
-        raise RuntimeError("找不到 Copilot CLI。请先按根目录 README 安装并登录。")
-    return CopilotClient(
-        connection=RuntimeConnection.for_stdio(path=executable),
-    )
+    return CopilotClient(connection=runtime())

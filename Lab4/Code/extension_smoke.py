@@ -1,25 +1,24 @@
 """Load the real .mjs Canvas adapter in a runtime, then drive it via Canvas RPC."""
 import asyncio
 import json
-import shutil
 import sys
 import urllib.request
 from pathlib import Path
 
-from copilot import CopilotClient, RuntimeConnection
+from copilot import CopilotClient
 from copilot.generated.rpc import CanvasOpenRequest, CanvasActionInvokeRequest, CanvasCloseRequest
 from copilot.session import PermissionHandler
 from playwright.async_api import async_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.agent import plain
+from tools.agent import plain, runtime
 from install_canvas import install
 
 ROOT = Path(__file__).parent
 
 
 async def main(args):
-    async with CopilotClient(connection=RuntimeConnection.for_stdio(path=shutil.which("copilot"))) as client:
+    async with CopilotClient(connection=runtime()) as client:
         async with await client.create_session(
             model="gpt-6-luna", on_permission_request=PermissionHandler.approve_all,
             request_extensions=True, request_canvas_renderer=True,
