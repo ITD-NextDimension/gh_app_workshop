@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,12 @@ INSTALL = {  # tool -> (macOS command, Windows command)
     "ffprobe": ("brew install ffmpeg", "winget install -e --id Gyan.FFmpeg"),
     "copilot": ("npm install -g @github/copilot", "npm install -g @github/copilot"),
 }
+
+
+def pad(text, width):
+    """Left-align for a terminal, counting Chinese characters as two columns."""
+    used = sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
+    return text + " " * max(1, width - used)
 
 
 def say(text):
@@ -64,7 +71,7 @@ def version_of(tool):
         return None
     for line in out.splitlines():
         if line.strip() and not line.startswith("ERROR"):
-            return line.strip()[:60]
+            return line.strip().split(" Copyright")[0].rstrip(".")[:60]
     return "ok"
 
 
@@ -236,7 +243,7 @@ def main():
     for label, ok, detail, hint in results.values():
         mark = "跳过" if ok is None else ("通过" if ok else "缺少")
         mark_en = "SKIP" if ok is None else ("OK  " if ok else "FAIL")
-        say(f"[{mark_en}] {mark}  {label:<28} {detail}")
+        say(f"[{mark_en}] {mark}  {pad(label, 28)}{detail}")
         if ok is False:
             bad += 1
             say(f"              怎么办 / fix: {hint}")
