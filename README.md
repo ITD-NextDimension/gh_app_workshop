@@ -41,42 +41,46 @@
 
 在自己的电脑上安装 GitHub Copilot App，并用有 Copilot 权限的账号登录。确认模型选择器中有 **GPT-6 Luna**。如果没有，请先解决账号或组织的模型权限，**不要悄悄换成另一个模型继续当作本实验通过**。
 
-还需要 Python 3.11+、Copilot CLI，以及 Lab 2 专用的 Node.js 22+ 和 FFmpeg。不同系统与工具版本可能有差异，开始前请运行版本预检命令。
+课程还需要 Python 3.11+、Git、Node.js 22+、FFmpeg、Copilot CLI，以及 Lab 2 的 HyperFrames Skills。**不用逐个安装**：第 2 步的一键脚本会检查它们，缺什么就用 winget（Windows）或 Homebrew（macOS）补装。
 
-打开系统终端，进入本课程文件夹。后文出现的命令，除明确写出 `cd` 的片段外，**都在包含本 README 的课程根目录执行**。
+后文出现的命令，除明确写出 `cd` 的片段外，**都在包含本 README 的课程根目录执行**。
 
-```bash
-python3 --version
-copilot --version
-node --version
-ffmpeg -version
-ffprobe -version
-```
+### 2. 一键安装与自检
 
-如 Copilot CLI 尚未登录，运行 `copilot login` 并在它打开的官方页面完成登录。不要把密码或令牌粘贴到提示词、代码或截图中。App 和 SDK 的登录状态需要分别确认，不能假设一个成功就代表另一个也成功。
-
-### 2. 建立 Python 环境
-
-macOS / Linux：
+macOS：
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt --index-url https://packagefeedproxy.microsoft.io/pypi/simple/
-python -m playwright install chromium
-python tools/probe.py
+bash scripts/setup.sh
 ```
 
-Windows PowerShell 的前两条改为：
+Windows PowerShell：
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ```
 
-如果 PowerShell 组织策略禁止激活，不要修改组织策略；可直接使用 `.\.venv\Scripts\python.exe` 替代后文的 `python`。
+脚本依次做四件事，可以放心重复运行，已完成的步骤会跳过：
 
-**通过条件：** `verification/capabilities.json` 中有 `gpt-6-luna`，命令没有认证错误。若提示权限或登录错误，先处理错误再继续。
+1. 检查 Python、Git、Node.js、FFmpeg，缺的自动安装，并刷新当前窗口的 PATH；
+2. 没有 Copilot CLI 就用 npm 安装；
+3. 创建 `.venv`，并确认 `.venv` 里的 Python 真的存在；
+4. 用 `.venv` 的 Python 运行 `tools/doctor.py --fix`：安装 Python 依赖、Playwright Chromium、Lab 2 的 npm 依赖、HyperFrames Skills，再用 `tools/probe.py` 确认 SDK 能调用 `gpt-6-luna`。
+
+最后打印一张检查表。每一项都是“通过”才算准备完成；有“缺少”的，按表里的“怎么办”处理后再运行同一条命令。常见情况是 Copilot 还没登录：运行 `copilot login` 后重跑。
+
+可选参数：在中国大陆下载慢时加 `--china`（Windows 为 `-China`）使用国内镜像；暂时不做 Lab 2 时加 `--skip-skills`（Windows 为 `-SkipSkills`）跳过约 2.5 GB 的 HyperFrames 下载。
+
+之后随时可以只做检查、不安装：
+
+```bash
+.venv/bin/python tools/doctor.py
+```
+
+Windows：`.\.venv\Scripts\python.exe tools\doctor.py`
+
+运行课程脚本时，可以先激活环境（macOS `source .venv/bin/activate`，Windows `.\.venv\Scripts\Activate.ps1`），也可以不激活、直接用 `.venv` 里的 Python。PowerShell 组织策略禁止激活时，不要修改组织策略，用后一种方式即可。
+
+**通过条件：** 检查表全部通过，`verification/capabilities.json` 中有 `gpt-6-luna`。
 
 ### 3. 在 App 打开课程
 

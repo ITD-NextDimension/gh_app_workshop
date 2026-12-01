@@ -12,6 +12,8 @@
 
 ## 步骤 0 · 先教会 Copilot 做视频：安装 HyperFrames Skills
 
+> 如果第 0 章已经运行过 `scripts/setup.sh` / `scripts\setup.ps1`（没有加跳过参数），Skills 和 Lab 2 的 npm 依赖已经装好，下面的命令可以只运行 `copilot plugin list` 确认。
+
 **为什么：** 提示词只描述“要什么”；Skill 是可复用的“做法说明书”，告诉 Copilot HyperFrames 的规则（时间轴注册、`data-*` 属性、渲染与检查命令）。`Lab2/Code/film/AGENTS.md` 也要求先用 Skills 再改 composition。
 
 在终端运行（macOS 与 Windows PowerShell 命令相同）：

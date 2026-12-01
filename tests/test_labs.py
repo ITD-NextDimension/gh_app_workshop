@@ -313,3 +313,23 @@ def test_canvas_installs_into_session_only(tmp_path):
     assert json.loads((target / "config.json").read_text())["bridge"].endswith("bridge.py")
     with pytest.raises(FileExistsError):
         canvas_installer.install(SESSION_A, home)
+
+
+def test_doctor_reads_every_requirement_pin():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("doctor", ROOT / "tools" / "doctor.py")
+    doctor = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(doctor)
+    pins = doctor.requirements()
+    lines = [l for l in (ROOT / "requirements.txt").read_text().splitlines() if "==" in l]
+    assert len(pins) == len(lines) and pins["github-copilot-sdk"]
+
+
+def test_setup_scripts_create_venv_before_calling_doctor():
+    ps = (ROOT / "scripts" / "setup.ps1").read_bytes()
+    assert ps.startswith(b"\xef\xbb\xbf"), "Windows PowerShell 5.1 needs a BOM to read the Chinese messages"
+    ps = ps.decode("utf-8-sig")
+    sh = (ROOT / "scripts" / "setup.sh").read_text()
+    for text, venv_py in ((ps, r".venv\Scripts\python.exe"), (sh, ".venv/bin/python")):
+        assert venv_py in text and "tools" in text and "doctor.py" in text
+        assert text.index("-m venv") < text.rindex("doctor.py")
