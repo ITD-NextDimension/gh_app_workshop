@@ -333,3 +333,15 @@ def test_setup_scripts_create_venv_before_calling_doctor():
     for text, venv_py in ((ps, r".venv\Scripts\python.exe"), (sh, ".venv/bin/python")):
         assert venv_py in text and "tools" in text and "doctor.py" in text
         assert text.index("-m venv") < text.rindex("doctor.py")
+
+
+def test_bootstrap_scripts_install_tools_then_hand_over_to_setup():
+    ps = (ROOT / "scripts" / "bootstrap.ps1").read_bytes()
+    assert ps.startswith(b"\xef\xbb\xbf")
+    ps = ps.decode("utf-8-sig")
+    sh = (ROOT / "scripts" / "bootstrap.sh").read_text()
+    for pkg in ("Git.Git", "Python.Python.3.12", "OpenJS.NodeJS.LTS", "Gyan.FFmpeg"):
+        assert pkg in ps
+    assert "exit" not in ps.lower().replace("exit 1", ""), "irm | iex runs in the learner's window: return, never exit"
+    assert ps.index("winget install") < ps.index("git clone") < ps.index("setup.ps1\"")
+    assert sh.index("brew install") < sh.index("git clone") < sh.index("bash scripts/setup.sh")
