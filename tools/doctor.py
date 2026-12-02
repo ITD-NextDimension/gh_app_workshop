@@ -152,7 +152,7 @@ def check_skills():
 
 
 def check_model():
-    if "Not authenticated" in LAST_PROBE["out"] or "not authenticated" in LAST_PROBE["out"].lower():
+    if signed_out():
         return False, "Copilot 未登录 / not signed in", f"运行 copilot login 登录 0.0 登记的账号，然后重新运行 {SETUP}"
     if not CAPS.exists():
         return False, "还没有探测 / not probed yet", f"重新运行 {SETUP}（或 python tools/probe.py）"
@@ -196,10 +196,22 @@ def fix_skills(args):
     run(["copilot", "plugin", "install", "hyperframes@hyperframes"], timeout=1800)
 
 
+def signed_out():
+    return "not authenticated" in LAST_PROBE["out"].lower()
+
+
 def fix_model(args):
     if CAPS.exists():
         CAPS.unlink()  # a stale file from an earlier account must not pass the check
     _, LAST_PROBE["out"] = run([sys.executable, str(ROOT / "tools" / "probe.py")], timeout=600)
+    if signed_out() and sys.stdin.isatty() and shutil.which("copilot"):
+        say("    Copilot CLI 还没登录，现在登录：按提示在浏览器里用 0.0 登记的账号完成")
+        say("    Copilot CLI is not signed in. Follow the prompts to sign in with your course account.")
+        try:  # interactive: the learner's terminal, not captured
+            subprocess.run([shutil.which("copilot"), "login"], cwd=ROOT, timeout=900)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            say(f"    {exc}")
+        _, LAST_PROBE["out"] = run([sys.executable, str(ROOT / "tools" / "probe.py")], timeout=600)
 
 
 CHECKS = [  # key, label, check, fix (None = must be installed by the learner or by scripts/setup.*)

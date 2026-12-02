@@ -71,7 +71,12 @@ fi
 
 step "3/3 安装其余部分 Install the rest (scripts/setup.sh)"
 cd "$COURSE"
-bash scripts/setup.sh ${PASS[@]+"${PASS[@]}"} </dev/null
+# stdin is this piped script, so give setup the keyboard (for "copilot login") when there is one.
+if { : </dev/tty; } 2>/dev/null; then
+    bash scripts/setup.sh ${PASS[@]+"${PASS[@]}"} </dev/tty
+else
+    bash scripts/setup.sh ${PASS[@]+"${PASS[@]}"} </dev/null
+fi
 code=$?
 echo
 echo "课程根目录 Course root: $COURSE   （之后的命令都在这里运行 / run later commands here）"
