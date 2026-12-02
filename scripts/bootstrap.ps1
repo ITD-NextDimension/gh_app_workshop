@@ -1,4 +1,7 @@
-﻿<#
+<#
+No BOM on purpose: 'irm | iex' keeps a BOM as a character in front of param(), and PowerShell then fails with 'InvalidLeftHandSide'. raw.githubusercontent.com sends charset=utf-8, so the Chinese messages still decode correctly.
+#>
+<#
 GitHub Copilot App workshop - install everything from zero on Windows, in one go.
 
 Paste into PowerShell (no Git, no clone needed first):

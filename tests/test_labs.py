@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 from unittest.mock import Mock
@@ -337,8 +338,10 @@ def test_setup_scripts_create_venv_before_calling_doctor():
 
 def test_bootstrap_scripts_install_tools_then_hand_over_to_setup():
     ps = (ROOT / "scripts" / "bootstrap.ps1").read_bytes()
-    assert ps.startswith(b"\xef\xbb\xbf")
-    ps = ps.decode("utf-8-sig")
+    assert not ps.startswith(b"\xef\xbb\xbf"), "irm | iex keeps a BOM in front of param() and the script will not parse"
+    ps = ps.decode("utf-8")
+    code = re.sub(r"<#.*?#>", "", ps, flags=re.S).lstrip()
+    assert code.startswith("param("), "param() must be the first statement for irm | iex and [scriptblock]::Create"
     sh = (ROOT / "scripts" / "bootstrap.sh").read_text()
     for pkg in ("Git.Git", "Python.Python.3.12", "OpenJS.NodeJS.LTS", "Gyan.FFmpeg"):
         assert pkg in ps
