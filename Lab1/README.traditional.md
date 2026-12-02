@@ -108,6 +108,14 @@ http://127.0.0.1:8011/generated.html
 python -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"
 ```
 
+Windows 不啟用時：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"
+```
+
+在課程根目錄執行。路徑裡出現 `copilot-worktrees` 說明會話建在了 New worktree，那裡沒有 `.venv`：回到課程根目錄執行，並把 Where to work 改成 Current checkout。
+
 **檢查：** 規則測試通過；手機頁面不橫向溢位。結束後回到啟動服務的終端，按 `Ctrl+C` 關閉服務。
 
 ![手機寬度下的實測頁面](screenshots/07-mobile.png)

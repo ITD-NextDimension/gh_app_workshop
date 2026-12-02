@@ -80,7 +80,9 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 
 Windows：`.\.venv\Scripts\python.exe tools\doctor.py`
 
-執行課程腳本時，可以先啟用環境（macOS `source .venv/bin/activate`，Windows `.\.venv\Scripts\Activate.ps1`），也可以不啟用、直接用 `.venv` 裡的 Python。PowerShell 組織策略禁止啟用時，不要修改組織策略，用後一種方式即可。
+執行課程腳本時，可以先啟用環境（macOS `source .venv/bin/activate`，Windows `.\.venv\Scripts\Activate.ps1`），也可以不啟用、直接用 `.venv` 裡的 Python。Windows 的安裝腳本已把目前使用者的執行策略設為 RemoteSigned，所以 `copilot` 和 `Activate.ps1` 能直接執行；組織策略仍然禁止時，用後一種方式，`copilot` 寫成 `copilot.cmd`。
+
+**新開的終端不會自動用上 `.venv`。** 看到 `No module named pytest` 或 `No module named playwright`，說明目前終端用的是系統 Python：先 `cd` 回課程根目錄，再啟用或用 `.venv` 的完整路徑。不要用 `pip install` 往系統 Python 裡補裝。
 
 **通過條件：** 檢查表全部通過，`verification/capabilities.json` 中有 `gpt-6-luna`。
 

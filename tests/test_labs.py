@@ -334,6 +334,7 @@ def test_setup_scripts_create_venv_before_calling_doctor():
     for text, venv_py in ((ps, r".venv\Scripts\python.exe"), (sh, ".venv/bin/python")):
         assert venv_py in text and "tools" in text and "doctor.py" in text
         assert text.index("-m venv") < text.rindex("doctor.py")
+    assert "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned" in ps, "npm's copilot.ps1 is blocked under the default Restricted policy"
 
 
 def test_bootstrap_scripts_install_tools_then_hand_over_to_setup():

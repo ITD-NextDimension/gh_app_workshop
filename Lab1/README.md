@@ -106,6 +106,14 @@ http://127.0.0.1:8011/generated.html
 python -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"
 ```
 
+Windows 不激活时：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"
+```
+
+在课程根目录运行。路径里出现 `copilot-worktrees` 说明会话建在了 New worktree，那里没有 `.venv`：回到课程根目录运行，并把 Where to work 改成 Current checkout。
+
 **检查：** 规则测试通过；手机页面不横向溢出。结束后回到启动服务的终端，按 `Ctrl+C` 关闭服务。
 
 ![手机宽度下的实测页面](screenshots/07-mobile.png)

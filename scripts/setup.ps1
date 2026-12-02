@@ -94,6 +94,26 @@ if (-not (Has "copilot")) {
 if (-not (Has "copilot")) { Say "Copilot CLI 装好后仍找不到。请新开 PowerShell 再运行同一条命令。"; exit 1 }
 Say ("copilot " + (copilot --version | Select-Object -First 1))
 
+# npm installs copilot as copilot.ps1. Windows blocks .ps1 files by default (Restricted), so
+# "copilot login" in a normal PowerShell window would fail. RemoteSigned for this user only
+# allows local scripts and still requires a signature for downloaded ones.
+# This script itself runs with -ExecutionPolicy Bypass (Process scope), so work out what a
+# new window will get: the first scope that is set, skipping Process. Windows default: Restricted.
+$policy = "Restricted"
+foreach ($scope in "MachinePolicy", "UserPolicy", "CurrentUser", "LocalMachine") {
+    $p = Get-ExecutionPolicy -Scope $scope
+    if ($p -ne "Undefined") { $policy = "$p"; break }
+}
+if ($policy -in @("Restricted", "AllSigned")) {
+    if ($NoInstall) {
+        Say "PowerShell 不允许运行 copilot：Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
+    } else {
+        Say "允许当前用户运行本地脚本（copilot 命令需要）/ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
+        try { Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force -ErrorAction Stop }
+        catch { Say "组织策略不允许修改。之后把 copilot 写成 copilot.cmd，例如 copilot.cmd login" }
+    }
+}
+
 Step "3/4 Python 虚拟环境 .venv"
 $venvPy = Join-Path $Root ".venv\Scripts\python.exe"
 if ((Test-Path ".venv") -and -not (Test-Path $venvPy)) {
