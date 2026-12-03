@@ -3,12 +3,14 @@ import argparse
 import hashlib
 import json
 import shutil
+import ssl
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import certifi
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).parent.resolve()
@@ -46,7 +48,8 @@ CHAPTER_SECONDARY_IMAGES = {"ai": "assets/surface-3d.jpg"}
 
 def fetch(url, timeout=60):
     request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Lab2SourceCheck/1.0)"})
-    with urlopen(request, timeout=timeout) as response:
+    context = ssl.create_default_context(cafile=certifi.where())
+    with urlopen(request, timeout=timeout, context=context) as response:
         return response.read(), response.geturl(), response.headers.get_content_type()
 
 
