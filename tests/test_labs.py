@@ -344,8 +344,17 @@ def test_bootstrap_scripts_install_tools_then_hand_over_to_setup():
     code = re.sub(r"<#.*?#>", "", ps, flags=re.S).lstrip()
     assert code.startswith("param("), "param() must be the first statement for irm | iex and [scriptblock]::Create"
     sh = (ROOT / "scripts" / "bootstrap.sh").read_text()
-    for pkg in ("Git.Git", "Python.Python.3.12", "OpenJS.NodeJS.LTS", "Gyan.FFmpeg"):
-        assert pkg in ps
+    setup = (ROOT / "scripts" / "setup.ps1").read_bytes().decode("utf-8-sig")
+    assert "Git.Git" in ps
+    for pkg in ("Python.Python.3.12", "OpenJS.NodeJS.LTS", "Gyan.FFmpeg"):
+        assert pkg in setup
+    # learners without administrator rights: per-user installs, chosen automatically
+    for text in (ps, setup):
+        assert "S-1-5-32-544" in text and "Install-GitForUser" in text
+    assert "Install-NodeForUser" in setup and "--scope user" in setup
+    assert '$args2 += "-NoAdmin"' in ps
+    for name in ("bootstrap.sh", "setup.sh"):
+        assert "is_admin" in (ROOT / "scripts" / name).read_text()
     assert "exit" not in ps.lower().replace("exit 1", ""), "irm | iex runs in the learner's window: return, never exit"
     assert ps.index("winget install") < ps.index("git clone") < ps.index("setup.ps1\"")
     assert sh.index("brew install") < sh.index("git clone") < sh.index("bash scripts/setup.sh")

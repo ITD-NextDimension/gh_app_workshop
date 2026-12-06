@@ -7,9 +7,11 @@ Options:
     -China       use mainland-China mirrors for pip, npm and Playwright
     -SkipSkills  do not install the HyperFrames plugin (about 2.5 GB, needed for Lab 2)
     -NoInstall   only check; do not run winget / npm for missing tools
+    -NoAdmin     install everything for this user only, without administrator rights
+                 (chosen automatically when the account is not an administrator)
 It is safe to run again: finished steps are skipped.
 #>
-param([switch]$China, [switch]$SkipSkills, [switch]$NoInstall)
+param([switch]$China, [switch]$SkipSkills, [switch]$NoInstall, [switch]$NoAdmin)
 
 # Native tools write progress to stderr; with "Stop", Windows PowerShell 5.1 would treat that as fatal.
 $ErrorActionPreference = "Continue"
@@ -27,6 +29,57 @@ function Update-SessionPath {
     $machine = [Environment]::GetEnvironmentVariable("Path", "Machine")
     $user = [Environment]::GetEnvironmentVariable("Path", "User")
     $env:Path = "$machine;$user"
+}
+
+# Accounts outside the Administrators group (SID S-1-5-32-544) cannot approve a UAC prompt,
+# so machine-wide installers would fail. Then everything goes into the user's own folders.
+function Test-CanElevate { return [bool]((whoami /groups) -match "S-1-5-32-544") }
+
+function Add-UserPath($dir) {
+    $user = [Environment]::GetEnvironmentVariable("Path", "User")
+    if (-not $user) { $user = "" }
+    if (($user -split ";") -notcontains $dir) {
+        [Environment]::SetEnvironmentVariable("Path", (($user.TrimEnd(";") + ";" + $dir).TrimStart(";")), "User")
+    }
+}
+
+function Get-File($url, $out) {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $ProgressPreference = "SilentlyContinue"  # the progress bar makes downloads very slow in PowerShell 5.1
+    Invoke-WebRequest $url -OutFile $out -UseBasicParsing
+}
+
+# Node.js has no per-user installer: unzip the official build into %LOCALAPPDATA%\Programs\nodejs.
+function Install-NodeForUser {
+    $base = if ($China) { "https://npmmirror.com/mirrors/node" } else { "https://nodejs.org/dist" }
+    $rel = Invoke-RestMethod "$base/index.json" | Where-Object { $_.lts -and [int]$_.version.TrimStart("v").Split(".")[0] -ge 22 } | Select-Object -First 1
+    $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
+    $name = "node-$($rel.version)-win-$arch"
+    $zip = Join-Path $env:TEMP "$name.zip"
+    Say "→ Node.js $($rel.version) → $env:LOCALAPPDATA\Programs\nodejs（不需要管理员 / no admin needed）"
+    Get-File "$base/$($rel.version)/$name.zip" $zip
+    $programs = Join-Path $env:LOCALAPPDATA "Programs"
+    New-Item -ItemType Directory -Force $programs | Out-Null
+    Expand-Archive $zip -DestinationPath $programs -Force
+    $nodeDir = Join-Path $programs "nodejs"
+    if (Test-Path $nodeDir) { Remove-Item $nodeDir -Recurse -Force }
+    Rename-Item (Join-Path $programs $name) "nodejs"
+    New-Item -ItemType Directory -Force "$env:APPDATA\npm" | Out-Null  # where "npm install -g" puts copilot
+    Add-UserPath $nodeDir
+    Add-UserPath "$env:APPDATA\npm"
+}
+
+# Portable Git from the official Git for Windows release, unpacked into %LOCALAPPDATA%\Programs\Git.
+function Install-GitForUser {
+    $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "64-bit" }
+    $rel = Invoke-RestMethod "https://api.github.com/repos/git-for-windows/git/releases/latest"
+    $asset = $rel.assets | Where-Object { $_.name -like "PortableGit-*-$arch.7z.exe" } | Select-Object -First 1
+    $exe = Join-Path $env:TEMP $asset.name
+    $gitDir = Join-Path $env:LOCALAPPDATA "Programs\Git"
+    Say "→ $($asset.name) → $gitDir（不需要管理员 / no admin needed）"
+    Get-File $asset.browser_download_url $exe
+    & $exe "-o$gitDir" -y | Out-Null
+    Add-UserPath (Join-Path $gitDir "cmd")
 }
 
 function Test-Python($exe, [string[]]$pre) {
@@ -71,9 +124,21 @@ if ($missing.Count -gt 0) {
         Say "装完后关掉这个窗口，新开 PowerShell，再运行同一条命令。"
         exit 1
     }
+    $forUser = $NoAdmin -or -not (Test-CanElevate)
+    if ($forUser) { Say "这个账号没有管理员权限：全部装到当前用户目录，不会弹管理员确认。/ No admin rights: installing for this user only." }
+    $wg = @("--accept-package-agreements", "--accept-source-agreements", "--silent")
     foreach ($t in $missing) {
+        if ($forUser -and $t -eq "node") { Install-NodeForUser; continue }
+        if ($forUser -and $t -eq "git") {
+            winget install -e --id Git.Git --scope user @wg
+            Update-SessionPath
+            if (-not (Has "git")) { Install-GitForUser }
+            continue
+        }
+        # Python's installer and FFmpeg (a portable zip) install per user without admin rights.
+        if ($t -eq "python") { Say "→ winget install Python.Python.3.12 (当前用户 / this user)"; winget install -e --id Python.Python.3.12 --scope user @wg; continue }
         Say "→ winget install $($winget[$t])  (可能弹出管理员确认 / may ask for admin approval)"
-        winget install -e --id $winget[$t] --accept-package-agreements --accept-source-agreements --silent
+        winget install -e --id $winget[$t] @wg
     }
     Update-SessionPath
 }

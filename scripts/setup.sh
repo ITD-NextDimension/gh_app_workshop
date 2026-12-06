@@ -32,6 +32,16 @@ find_python() {
   return 1
 }
 
+no_admin_help() {
+  # Homebrew needs an administrator account the first time (it creates /opt/homebrew).
+  echo "这个 Mac 账号不是管理员，无法安装 Homebrew。/ This Mac account is not an administrator, so Homebrew can't be installed."
+  echo "请 IT 或有管理员权限的同事在这台 Mac 上运行下面两行，然后你再运行同一条命令："
+  echo "Ask IT (or anyone with an admin account on this Mac) to run these two lines, then run the same command again:"
+  echo '    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+  echo '    brew install git python@3.12 node ffmpeg'
+}
+is_admin() { id -Gn | tr ' ' '\n' | grep -qx admin; }
+
 echo "GitHub Copilot App workshop setup  ·  $ROOT"
 case "$ROOT" in *" "*) echo "注意：课程路径里有空格，部分工具可能出错。建议放在 ~/Demo-GH/gh_app_workshop。" ;; esac
 
@@ -44,7 +54,10 @@ has ffmpeg || missing+=("ffmpeg")
 if [ ${#missing[@]} -gt 0 ]; then
   echo "缺少 Missing: ${missing[*]}"
   if [ "$NOINSTALL" = 1 ] || ! has brew; then
-    has brew || echo '先安装 Homebrew：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+    if ! has brew; then
+      if is_admin; then echo '先安装 Homebrew：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+      else no_admin_help; exit 1; fi
+    fi
     echo "    brew install ${missing[*]}"
     echo "装完后新开一个终端窗口，再运行同一条命令。"
     exit 1
