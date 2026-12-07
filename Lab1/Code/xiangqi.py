@@ -81,6 +81,8 @@ class Game:
         if self.board[y][x][0] != side:
             return False
         piece, target = self.board[y][x], self.board[b][a]
+        if target and target[1] == "K":
+            return False
         self.board[b][a], self.board[y][x] = piece, None
         safe = not self.checked(side)
         self.board[y][x], self.board[b][a] = piece, target
