@@ -1,21 +1,21 @@
 {
   "product": "Surface Laptop Ultra",
   "run_id": "2026-11-25",
-  "retrieved_at": "2026-11-25T02:54:54+00:00",
+  "retrieved_at": "2026-12-03T06:47:28+00:00",
   "sources": [
     {
       "name": "Microsoft Surface product page",
       "url": "https://www.microsoft.com/en-us/surface/devices/surface-laptop-ultra",
       "final_url": "https://www.microsoft.com/en-us/surface/devices/surface-laptop-ultra",
-      "retrieved_at": "2026-11-25T02:54:54+00:00",
-      "sha256": "6a19511b83d453fb4aaa2a267da7217229637e3860ddbd50a65b356e3b3fa7df"
+      "retrieved_at": "2026-12-03T06:47:28+00:00",
+      "sha256": "65f9bceaca1c3765452b3a9b8d43f43199735f94f194aa31154a5799702ffe89"
     },
     {
       "name": "Microsoft Learn technical specifications",
       "url": "https://learn.microsoft.com/en-us/surface/tech-specs/surface-laptop-ultra-1stedition",
       "final_url": "https://learn.microsoft.com/en-us/surface/tech-specs/surface-laptop-ultra-1stedition",
-      "retrieved_at": "2026-11-25T02:54:54+00:00",
-      "sha256": "245acf8dd82f3ca329e59f0d9b08a4714c8f01a31908ac56a114da027edf91e0"
+      "retrieved_at": "2026-12-03T06:47:28+00:00",
+      "sha256": "e53d2216fe6e22f0a926d23f783429bfec970e0a4cec349928988611ae7cdbea"
     }
   ],
   "assets": [
