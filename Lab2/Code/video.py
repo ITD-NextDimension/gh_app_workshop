@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).parent.resolve()
 FILM = ROOT / "film"
-RUN_ID = "2026-11-25"
+RUN_ID = "2026-12-08"
 STORY = ROOT / f"data/story-{RUN_ID}.json"
 NARRATION = ROOT / f"data/narration-{RUN_ID}.txt"
 VOICE = "zh-CN-XiaoxiaoNeural"
@@ -32,16 +32,21 @@ ASSETS = {
     "surface-hero.jpg": "https://images.ctfassets.net/jy9s7k22hbg4/4KVqDIfm10HcC7B70bg5LR/5b81ac9612ddc0aad0b3c5c32f79d5b1/SLU_Hero_Mobile_Poster.jpg",
     "surface-ai-screen.jpg": "https://media.ffycdn.net/us/microsoft-consumer-brands/d/31db1a9c563645038227c1a4751f4b3f",
     "surface-3d.jpg": "https://media.ffycdn.net/us/microsoft-consumer-brands/d/19d7e2d00c774ca682c076e9a4ecdcc6",
-    "surface-display.jpg": "https://images.ctfassets.net/jy9s7k22hbg4/6YHTTbvGNwpu7x9WOcBLXn/e3b63b4345ecf51f98ad4012259a0e21/SLU_402_Display_Afternoon_Poster__2___1_.jpg",
+    "surface-display.jpg": "https://media.ffycdn.net/us/microsoft-consumer-brands/d/088e7dbd13cc45fdae786d159e468c8a",
+    "surface-touchpad.jpg": "https://media.ffycdn.net/us/microsoft-consumer-brands/d/c65edc28f3254d30a511a3a7ae9e2ff0",
+    "surface-magnetic-usbc.jpg": "https://media.ffycdn.net/us/microsoft-consumer-brands/d/c97344dc8ddc470989e60267dd5c5272",
     "surface-ports.jpg": "https://media.ffycdn.net/us/microsoft-consumer-brands/d/23628a72eb7e4e33b2cae9f060234ff5",
     "surface-serviceability.jpg": "https://images.ctfassets.net/jy9s7k22hbg4/3DixSEZZgkEs60Sfd7upM/34f71bba22e8999bab7470a3b3bbb3e1/SLU_600_Serviceability_Poster__2_.jpg",
 }
 CHAPTER_IMAGES = {
     "ai": "assets/surface-ai-screen.jpg",
-    "workflow": "assets/surface-display.jpg",
+    "workflow": "assets/surface-touchpad.jpg",
     "repair": "assets/surface-serviceability.jpg",
 }
-CHAPTER_SECONDARY_IMAGES = {"ai": "assets/surface-3d.jpg"}
+CHAPTER_SECONDARY_IMAGES = {
+    "ai": "assets/surface-3d.jpg",
+    "workflow": "assets/surface-magnetic-usbc.jpg",
+}
 
 
 def fetch(url, timeout=60):
@@ -66,6 +71,7 @@ def prepare():
 
     retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     source_records = []
+    product_page = None
     for name, url in SOURCES.items():
         payload, final_url, content_type = fetch(url)
         if "html" not in content_type:
@@ -73,6 +79,8 @@ def prepare():
         page_text = BeautifulSoup(payload, "html.parser").get_text(" ", strip=True)
         if "Surface Laptop Ultra" not in page_text:
             raise ValueError(f"Official page no longer identifies Surface Laptop Ultra: {url}")
+        if url == PRODUCT_URL:
+            product_page = payload
         source_records.append({
             "name": name,
             "url": url,
@@ -80,9 +88,15 @@ def prepare():
             "retrieved_at": retrieved_at,
             "sha256": sha256(payload),
         })
+    if product_page is None:
+        raise ValueError("The Microsoft product page was not retrieved.")
 
     asset_records = []
     for filename, url in ASSETS.items():
+        if url.encode("utf-8") not in product_page:
+            raise ValueError(
+                f"Image URL is no longer present on the Microsoft product page: {url}"
+            )
         payload, final_url, content_type = fetch(url)
         if not content_type.startswith("image/"):
             raise ValueError(f"Expected an official image at {url}, received {content_type}.")
@@ -94,6 +108,8 @@ def prepare():
             "content_type": content_type,
             "bytes": len(payload),
             "sha256": sha256(payload),
+            "source_page": PRODUCT_URL,
+            "rights": "Microsoft product imagery; no open license is implied.",
         })
 
     manifest = {
@@ -105,10 +121,16 @@ def prepare():
         "verified_claims": [
             "Microsoft positions Surface Laptop Ultra for local AI workloads and 3D graphics.",
             "15-inch touchscreen; touch interaction only, with no pen input or Surface Pen compatibility.",
+            "Precision haptic touchpad and built-in magnetic USB-C charging connection.",
             "Three USB-C ports, USB-A, HDMI, SD card reader, and 3.5 mm headphone jack.",
             "Published repair guides and upgradeable storage; service options vary by market and time.",
         ],
-        "excluded_claims": ["price", "battery-life durations", "performance numbers or comparisons"],
+        "excluded_claims": [
+            "price",
+            "battery-life durations",
+            "performance numbers or comparisons",
+            "claim that the product itself is pre-release",
+        ],
         "rights": "Microsoft product imagery; no open license is implied. Confirm permission before external commercial publication.",
     }
     manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
