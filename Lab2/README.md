@@ -4,7 +4,7 @@
 
 **故事：** 小游戏赢得了同事的兴趣。接下来，工作室请你为 Surface Laptop Ultra 做一段适合手机观看的产品短片。你不负责发明产品参数，而是把有来源的事实讲清楚。
 
-按照最终要求，本 Lab **只生成 HyperFrames composition 和视频，不构建额外网页、播放界面或产品管理界面**。2026-11-25 复跑使用已核实的官方资料与手写分镜；Python 负责来源记录、素材准备和规格验收，真正的渲染由 **HyperFrames CLI** 完成。
+按照最终要求，本 Lab **只生成 HyperFrames composition 和视频，不构建额外网页、播放界面或产品管理界面**。2026-12-08 复跑使用已核实的官方资料与手写分镜；Python 负责来源记录、素材准备和规格验收，真正的渲染由 **HyperFrames CLI** 完成。
 
 **目标：** `1080×1920`、`9:16`、`30fps`、`120 秒`，共 6 个各 20 秒的镜头；使用 `edge-tts` 的晓晓普通话女声合成旁白，并导出字幕文件。模型为 GPT-6 Luna，工作方式为 **Plan → 审阅 → Autopilot**。
 
@@ -66,7 +66,7 @@ copilot plugin list
 
 课程素材中保留了页面 URL、获取时间和哈希；产品图片直接取自该官网，**不是用生成式图像画的假产品**。图片为 Microsoft 资产，不因放进教学包就获得开源授权；对外商业发布前请另行检查使用权。
 
-**检查：** 本轮运行 `python3 Lab2/Code/video.py prepare` 时，会重新读取两份官方网页并在 `Lab2/Code/data/source.json` 记录页面哈希、抓取时间、图像来源和 SHA-256。该流程不会更新 Lab 3 的文件。
+**检查：** 步骤 4 的 `python Lab2\Code\video.py prepare` 会重新读取两份官方网页，并在 `Lab2/Code/data/source.json` 记录页面哈希、抓取时间、图像来源和 SHA-256。该流程不会更新 Lab 3 的文件。
 
 ![Playwright 截取的真实产品官网](screenshots/02-official-product.png)
 
@@ -84,7 +84,7 @@ copilot plugin list
 在回复里列出你实际调用了哪些 skill。
 ```
 
-此前的 SDK 复现脚本会生成历史 Plan/Autopilot 记录。本轮复跑使用经过来源核对的独立文件 `Lab2/Code/data/story-2026-11-25.json` 与 `narration-2026-11-25.txt`，保留旧的执行记录，不把旧模型轨迹冒充成本轮记录。
+此前的 SDK 复现脚本会生成历史 Plan/Autopilot 记录。本轮复跑使用经过来源核对的独立文件 `Lab2/Code/data/story-2026-12-08.json` 与 `narration-2026-12-08.txt`，保留旧的执行记录，不把旧模型轨迹冒充成本轮记录。规格页关于预生产测试设备的注释不证明产品本身是预发布产品，因此脚本不使用该说法。
 
 六个标题、旁白和事实来源已记录在带日期的复跑文件中；本轮不调用模型重写已核实的事实。
 
@@ -100,22 +100,22 @@ copilot plugin list
 
 业务编排、口播稿和 edge-tts 都由 Python 命令行驱动；HyperFrames 负责渲染。先安装 Python 依赖（包含固定版本 edge-tts），再安装官方渲染器依赖：
 
-```bash
-python3 -m venv Lab2/Code/.venv
-Lab2/Code/.venv/bin/python -m pip install -r requirements.txt --index-url https://packagefeedproxy.microsoft.io/pypi/simple/
-npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund --registry=https://packagefeedproxy.microsoft.io/npm/
-Lab2/Code/.venv/bin/python Lab2/Code/video.py prepare
-Lab2/Code/.venv/bin/python Lab2/Code/video.py voice
+```powershell
+python -c "import sys; print(sys.executable)"  # 确认指向已激活的虚拟环境
+python -m pip install -r requirements.txt --index-url https://pypi.org/simple/
+npm ci --prefix Lab2\Code --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+python Lab2\Code\video.py prepare
+python Lab2\Code\video.py voice
 ```
 
-`prepare` 重新获取两份微软官方网页与产品图，记录页面和图像的 SHA-256，复制固定版本 GSAP，并把标题、官方图片路径写入镜头。章节模板按镜头生成独立组合。`voice` 通过 edge-tts 使用 `zh-CN-XiaoxiaoNeural`（普通话女声“晓晓”），生成带日期的 MP3 和 SRT；本轮脚本固定在 110–120 秒范围。
+本轮采用经过人工核对并留档的 `data/story-2026-12-08.json` 与 `data/narration-2026-12-08.txt`，不重新调用模型改写事实。`prepare` 重新获取两份微软官方网页与官方产品图，记录页面和图像的 SHA-256，复制固定版本 GSAP，并把标题、图片路径写入镜头。章节模板按镜头生成独立组合。`voice` 通过 edge-tts 使用 `zh-CN-XiaoxiaoNeural`（普通话女声“晓晓”），生成 MP3 和 SRT；本轮脚本固定在 110–120 秒范围。
 
 等价的 edge-tts 命令为：
 
-```bash
-Lab2/Code/.venv/bin/python -m edge_tts --file Lab2/Code/data/narration-2026-11-25.txt --voice zh-CN-XiaoxiaoNeural --rate=-5% \
-  --write-media Lab2/Code/film/assets/narration-2026-11-25.mp3 \
-  --write-subtitles Lab2/Code/film/assets/narration-2026-11-25.srt
+```powershell
+python -m edge_tts --file Lab2\Code\data\narration-2026-12-08.txt --voice zh-CN-XiaoxiaoNeural --rate=-5% `
+  --write-media Lab2\Code\film\assets\narration-2026-12-08.mp3 `
+  --write-subtitles Lab2\Code\film\assets\narration-2026-12-08.srt
 ```
 
 脚本位置：
@@ -142,11 +142,11 @@ Lab2/Code/film/compositions/connections.html
 在终端依次执行：
 
 ```bash
-cd Lab2/Code/film
+Set-Location Lab2\Code\film
 npx --no-install hyperframes browser ensure
 npx --no-install hyperframes check --json
-npx --no-install hyperframes render --quality delivery --fps 30 --output output/surface-ultra-2026-11-25.mp4
-cd ../../..
+npx --no-install hyperframes render --quality delivery --fps 30 --output output/surface-ultra-2026-12-08.mp4
+Set-Location ..\..\..
 ```
 
 **检查：** `check` 返回 `"ok": true`，不能把 `browserSkipped:true` 或只跑了静态检查当作完整通过；`render` 显示完成并产生非空 MP4。视频应包含中文女声旁白。任何命令报错就先修复，不跳到下一步。
@@ -154,7 +154,7 @@ cd ../../..
 不需要搭建播放页面。直接用系统播放器打开：
 
 ```text
-Lab2/Code/film/output/surface-ultra-2026-11-25.mp4
+Lab2/Code/film/output/surface-ultra-2026-12-08.mp4
 ```
 
 ![从实际 MP4 解码的第二镜头：本地 AI 与 3D 图形](screenshots/05-video-ai.png)
@@ -164,10 +164,10 @@ Lab2/Code/film/output/surface-ultra-2026-11-25.mp4
 回到课程根目录：
 
 ```bash
-Lab2/Code/.venv/bin/python Lab2/Code/video.py probe
+python Lab2\Code\video.py probe
 ```
 
-该命令调用 `ffprobe`，把结果保存到 `film/output/ffprobe-2026-11-25.json`。通过条件是：
+该命令调用 `ffprobe`，把结果保存到 `film/output/ffprobe-2026-12-08.json`。通过条件是：
 
 | 项目 | 要求 |
 |---|---|
@@ -180,7 +180,7 @@ Lab2/Code/.venv/bin/python Lab2/Code/video.py probe
 
 再在播放器分别查看 10、30、50、70、90、110 秒，并听取旁白。确认有文字、产品图、中文字体、六个主题和清晰中文女声；只有“文件存在”或“尺寸正确”还不够。
 
-本课程截图由 FFmpeg **解码最终 MP4**，不使用 HTML 预览截图冒充成片。用 `ffmpeg -v error -i Lab2/Code/film/output/surface-ultra-2026-11-25.mp4 -f null -` 检查完整视频的 3600 帧均可解码。
+本课程截图由 FFmpeg **解码最终 MP4**，不使用 HTML 预览截图冒充成片。用 `ffmpeg -v error -i Lab2/Code/film/output/surface-ultra-2026-12-08.mp4 -f null -` 检查完整视频的 3600 帧均可解码。
 
 ![实际 MP4 第三镜头：15 英寸触控屏](screenshots/06-video-display.png)
 
@@ -194,8 +194,16 @@ Lab2/Code/.venv/bin/python Lab2/Code/video.py probe
 
 中文方块：检查 `film/assets/NotoSansSC.ttf` 与 `@font-face`，不要只依赖讲师电脑的系统字体。画面开头为空：先跳到 1.5 秒再判断，因为入场动画从透明开始。整个镜头为空：检查 composition ID、timeline key 和镜头时长是否一致。
 
-**最终交付：** `film/` 下的可编辑脚本、素材来源、`assets/narration-2026-11-25.mp3`、`assets/narration-2026-11-25.srt`、`output/surface-ultra-2026-11-25.mp4`、`ffprobe-2026-11-25.json` 和真实成片截图。分镜、核实过的事实及口播保存在带日期的 `data/` 文件中，不需要额外搭建任何界面。
+**最终交付：** `film/` 下的可编辑脚本、素材来源、`assets/narration-2026-12-08.mp3`、`assets/narration-2026-12-08.srt`、`output/surface-ultra-2026-12-08.mp4`、`ffprobe-2026-12-08.json` 和真实成片截图。分镜、核实过的事实及口播保存在带日期的 `data/` 文件中，不需要额外搭建任何界面。
 
-## 2026-11-25 最终验收
+## 2026-12-08 最终验收
 
-当前源码重新渲染后，全片解码通过；音频平均 -19.8 dB、峰值 -2.2 dB。HyperFrames 检查无错误，19 项对比度检查通过（motion 检查未启用）。尺寸 1080×1920、30 fps、3600 帧、120.000 秒，H.264/AAC。旁白 111.336 秒。见 `Code/film/output/acceptance-2026-11-25.json` 的源码、素材和成片 SHA-256。未重复模型调用。
+实际交付 `Code/film/output/surface-ultra-2026-12-08.mp4`：H.264/AAC、1080×1920、30/1 fps、3600 帧、120.000 秒。项目 `probe` 与 `ffprobe` 均通过；完整 MP4 解码无错误。晓晓旁白源 MP3 为 113.184 秒，视频音轨为 120 秒。HyperFrames 检查 `browserSkipped:false`，lint/runtime/layout/contrast 均无错误或警告，对比度 19/19 通过；motion 检查未启用。六个镜头的实际解码帧见 `Code/film/output/contact-sheet-2026-12-08.jpg`，详细记录见 `Code/film/REVIEW.md`。
+
+本次音轨只有用户要求的普通话旁白，没有加入背景音乐或音效；未制作播放网页或额外界面。官方事实与素材来源见 `Code/film/assets/source-2026-12-08.json`。
+
+![六个镜头的实际 MP4 解码帧](Code/film/output/contact-sheet-2026-12-08.jpg)
+
+## 2026-11-25 历史验收
+
+该轮源码重新渲染后，全片解码通过；音频平均 -19.8 dB、峰值 -2.2 dB。HyperFrames 检查无错误，19 项对比度检查通过（motion 检查未启用）。尺寸 1080×1920、30 fps、3600 帧、120.000 秒，H.264/AAC。旁白 111.336 秒。见 `Code/film/output/acceptance-2026-11-25.json` 的源码、素材和成片 SHA-256。未重复模型调用。

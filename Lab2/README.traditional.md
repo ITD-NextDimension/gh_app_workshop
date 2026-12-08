@@ -68,11 +68,7 @@ copilot plugin list
 
 課程素材中保留了頁面 URL、獲取時間和雜湊；產品圖片直接取自該官網，**不是用生成式影像畫的假產品**。圖片為 Microsoft 資產，不因放進教學包就獲得開源授權；對外商業釋出前請另行檢查使用權。
 
-```bash
-python tools/fetch_sources.py
-```
-
-**檢查：** `Lab2/Code/data/source.json` 和 `facts.json` 存在。該命令也更新 Lab 3 的公開財報表格，不訪問私人資料。
+**檢查：** `Lab2/Code/data/source.json` 和 `facts.json` 存在；步驟 4 的來源準備只更新 Lab 2，不碰 Lab 3。
 
 ![Playwright 擷取的真實產品官網](screenshots/02-official-product.png)
 
@@ -112,22 +108,22 @@ python Lab2/Code/story.py
 
 業務編排、口播稿和 edge-tts 都由 Python 命令列驅動；HyperFrames 負責渲染。先安裝 Python 依賴（包含固定版本 edge-tts），再安裝官方渲染器依賴：
 
-```bash
-python -m pip install -r requirements.txt --index-url https://packagefeedproxy.microsoft.io/pypi/simple/
-npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund --registry=https://packagefeedproxy.microsoft.io/npm/
-python Lab2/Code/story.py
-python Lab2/Code/video.py prepare
-python Lab2/Code/video.py voice
+```powershell
+python -c "import sys; print(sys.executable)"  # 確認指向已啟動的虛擬環境
+python -m pip install -r requirements.txt --index-url https://pypi.org/simple/
+npm ci --prefix Lab2\Code --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+python Lab2\Code\video.py prepare
+python Lab2\Code\video.py voice
 ```
 
-`story.py` 生成 Plan、六個鏡頭標題和與事實對應的普通話口播稿。`prepare` 下載官網產品圖、帶授權檔案的 Noto Sans SC 字型，複製固定版本 GSAP，並把標題寫入鏡頭。章節模板會按每個鏡頭生成獨立、已填入正文的組合，避免複用元件時章節內容互相覆蓋。`voice` 通過 edge-tts 命令列使用 `zh-CN-XiaoxiaoNeural`（普通話女聲“曉曉”），生成 MP3 和 SRT。
+本輪採用已核對的 `data/story-2026-12-08.json` 與 `data/narration-2026-12-08.txt`，不重新呼叫模型改寫事實。`prepare` 下載官網產品圖、帶授權檔案的 Noto Sans SC 字型，複製固定版本 GSAP，並把標題寫入鏡頭。章節模板會按每個鏡頭生成獨立、已填入正文的組合，避免複用元件時章節內容互相覆蓋。`voice` 通過 edge-tts 命令列使用 `zh-CN-XiaoxiaoNeural`（普通話女聲“曉曉”），生成 MP3 和 SRT。
 
 等價的 edge-tts 命令為：
 
-```bash
-python -m edge_tts --file Lab2/Code/data/narration.txt --voice zh-CN-XiaoxiaoNeural --rate=-5% \
-  --write-media Lab2/Code/film/assets/narration.mp3 \
-  --write-subtitles Lab2/Code/film/assets/narration.srt
+```powershell
+python -m edge_tts --file Lab2\Code\data\narration-2026-12-08.txt --voice zh-CN-XiaoxiaoNeural --rate=-5% `
+  --write-media Lab2\Code\film\assets\narration-2026-12-08.mp3 `
+  --write-subtitles Lab2\Code\film\assets\narration-2026-12-08.srt
 ```
 
 腳本位置：
@@ -153,12 +149,12 @@ Lab2/Code/film/compositions/connections.html
 
 在終端依次執行：
 
-```bash
-cd Lab2/Code/film
+```powershell
+Set-Location Lab2\Code\film
 npx --no-install hyperframes browser ensure
 npx --no-install hyperframes check --json
-npx --no-install hyperframes render --quality delivery --fps 30 --output output/surface-ultra.mp4
-cd ../../..
+npx --no-install hyperframes render --quality delivery --fps 30 --output output/surface-ultra-2026-12-08.mp4
+Set-Location ..\..\..
 ```
 
 **檢查：** `check` 返回 `"ok": true`，不能把 `browserSkipped:true` 或只跑了靜態檢查當作完整通過；`render` 顯示完成並產生非空 MP4。影片應包含中文女聲旁白。任何命令報錯就先修復，不跳到下一步。
@@ -166,7 +162,7 @@ cd ../../..
 不需要搭建播放頁面。直接用系統播放器開啟：
 
 ```text
-Lab2/Code/film/output/surface-ultra.mp4
+Lab2/Code/film/output/surface-ultra-2026-12-08.mp4
 ```
 
 ![從實際 MP4 解碼的第二鏡頭：本地 AI 與 3D 圖形](screenshots/05-video-ai.png)
@@ -179,7 +175,7 @@ Lab2/Code/film/output/surface-ultra.mp4
 python Lab2/Code/video.py probe
 ```
 
-該命令呼叫 `ffprobe`，把結果儲存到 `film/output/ffprobe.json`。通過條件是：
+該命令呼叫 `ffprobe`，把結果儲存到 `film/output/ffprobe-2026-12-08.json`。通過條件是：
 
 | 專案 | 要求 |
 |---|---|
@@ -192,7 +188,7 @@ python Lab2/Code/video.py probe
 
 再在播放器分別檢視 10、30、50、70、90、110 秒，並聽取旁白。確認有文字、產品圖、中文字型、六個主題和清晰中文女聲；只有“檔案存在”或“尺寸正確”還不夠。
 
-本課程截圖由 FFmpeg **解碼最終 MP4**，不使用 HTML 預覽截圖冒充成片。用 `ffmpeg -v error -i Lab2/Code/film/output/surface-ultra.mp4 -f null -` 檢查完整影片的 3600 幀均可解碼。
+本課程截圖由 FFmpeg **解碼最終 MP4**，不使用 HTML 預覽截圖冒充成片。用 `ffmpeg -v error -i Lab2\Code\film\output\surface-ultra-2026-12-08.mp4 -f null -` 檢查完整影片的 3600 幀均可解碼。
 
 ![實際 MP4 第三鏡頭：15 吋觸控螢幕](screenshots/06-video-display.png)
 
@@ -206,4 +202,12 @@ python Lab2/Code/video.py probe
 
 中文方塊：檢查 `film/assets/NotoSansSC.ttf` 與 `@font-face`，不要只依賴講師電腦的系統字型。畫面開頭為空：先跳到 1.5 秒再判斷，因為入場動畫從透明開始。整個鏡頭為空：檢查 composition ID、timeline key 和鏡頭時長是否一致。
 
-**最終交付：** `film/` 下的可編輯腳本、素材來源、`assets/narration.mp3`、`assets/narration.srt`、`output/surface-ultra.mp4`、`ffprobe.json` 和真實成片截圖。`data/story.json` 記錄模型參與，`data/narration.txt` 儲存合成腳本，不需要額外搭建任何介面。
+**最終交付：** `film/` 下的可編輯腳本、素材來源、`assets/narration-2026-12-08.mp3`、`assets/narration-2026-12-08.srt`、`output/surface-ultra-2026-12-08.mp4`、`ffprobe-2026-12-08.json` 和真實成片截圖。`data/story-2026-12-08.json` 儲存已核對分鏡，`data/narration-2026-12-08.txt` 儲存合成腳本，不需要額外搭建任何介面。
+
+## 2026-12-08 實際成片驗收
+
+實際交付 `Code/film/output/surface-ultra-2026-12-08.mp4`：H.264/AAC、1080×1920、30/1 fps、3600 幀、120.000 秒。專案 `probe` 與 `ffprobe` 均通過；完整 MP4 解碼無錯誤。曉曉旁白源 MP3 為 113.184 秒，影片音軌為 120 秒。HyperFrames 檢查 `browserSkipped:false`，lint/runtime/layout/contrast 均無錯誤或警告，對比度 19/19 通過；motion 檢查未啟用。六個鏡頭的實際解碼影格見 `Code/film/output/contact-sheet-2026-12-08.jpg`，詳細紀錄見 `Code/film/REVIEW.md`。
+
+本次音軌只有要求的普通話旁白，沒有加入背景音樂或音效；未製作播放網頁或額外介面。官方事實與素材來源見 `Code/film/assets/source-2026-12-08.json`。
+
+![六個鏡頭的實際 MP4 解碼影格](Code/film/output/contact-sheet-2026-12-08.jpg)
